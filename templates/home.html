@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+	{% load static %}
+	<link rel="icon" type="image/png" href="{% static 'img/logo.png' %}">
+    <title>Home</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f8;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #00529b;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .card:hover {
+            background-color: #003f7d;
+            transform: translateY(-3px);
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Projetos de acionamentos</h1>
+
+    <div class="container">
+        <div class="menu">
+            {% for secao in secoes %}
+                <a href="{{ secao.get_url }}"
+                   class="card"
+                   {% if secao.url_externa %} target="_blank" {% endif %}>
+                    {{ secao.nome }}
+                </a>
+            {% empty %}
+                <p>Nenhuma seção cadastrada.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+{% load static %}
+
+<link rel="icon" type="image/png" href="{% static 'img/logo.png' %}">
+
+<title>{% block title %}Sistema{% endblock %}</title>
+
+<style>
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color:#f4f6f8;
+    padding:5px;
+}
+
+* {
+    -webkit-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+/* ===== MENU ===== */
+
+/* BOTÃO ☰ */
+.menu-btn{
+    position:fixed;
+    top:8px;
+    left:16px;
+    font-size:26px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:#4da6ff;
+    z-index:10000; /* 🔥 ESSENCIAL */
+}
+
+
+/* MENU LATERAL */
+.menu-lateral{
+    position:fixed;
+    top:0;
+    left:-260px;
+    width:260px;
+    height:100%;
+    background:#1f2a38;
+    color:white;
+    transition:0.3s;
+    padding-top:60px;
+    z-index:9999; /* 🔥 ESSENCIAL */
+}
+
+
+
+.menu-lateral.aberto{
+    left:0;
+}
+
+.menu-lateral a{
+    display:block;
+    padding:12px 20px;
+    color:white;
+    text-decoration:none;
+}
+
+.menu-lateral a:hover{
+    background:#2f3d52;
+}
+
+.perfil{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+
+
+
+{% if page_obj and page_obj.paginator.num_pages > 1 %}
+
+
+.paginator{
+    text-align:center;
+    margin-top:25px;
+}
+
+.paginator a,
+.paginator span{
+    display:inline-block;
+    padding:6px 12px;
+    margin:2px;
+    border-radius:6px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.paginator a{
+    background:#f1f1f1;
+    color:#333;
+}
+
+.paginator a:hover{
+    background:#00529b;
+    color:white;
+}
+
+.paginator .atual{
+    background:#00529b;
+    color:white;
+    font-weight:bold;
+}
+
+{% endif %}
+
+
+</style>
+
+{% block extra_css %}{% endblock %}
+
+</head>
+<body>
+
+<!-- MENU LATERAL -->
+
+<div id="menuLateral" class="menu-lateral">
+
+	{% if user.is_authenticated %}
+		<a href="{% url 'perfilprojetista' user.username %}">
+			👤 {{ user.username|upper }}
+		</a>
+	{% else %}
+		<a href="">
+			👤 NÃO LOGADO
+		</a>
+	{% endif %}
+	<a href="/tarefas/?cliente=&pep=&modelo=&tarefa=&status=&data=&projetista={{ user.username }}&pepista=">
+	📋 Minhas tarefas
+	</a>
+	<a href="/admin">
+	📋 Logar
+	</a>
+    {% for secao in secoes %}
+        <a href="{{ secao.get_url }}"
+           {% if secao.url_externa %} target="_blank" {% endif %}>
+            {{ secao.nome }}
+        </a>
+    {% empty %}
+        <p style="padding:10px;">Nenhum menu cadastrado</p>
+    {% endfor %}
+
+</div>
+
+<button class="menu-btn" onclick="abrirMenu()">☰</button>
+
+<!-- CONTEÚDO DA PÁGINA -->
+
+{% block content %}
+{% endblock %}
+
+
+{% if page_obj and page_obj.paginator.num_pages > 1 %}
+	<div class="paginator">
+	{% if page_obj.has_previous %}
+	<a href="?{{ request.GET.urlencode }}&page=1">«</a>
+	<a href="?{{ request.GET.urlencode }}&page={{ page_obj.previous_page_number }}">‹</a>
+	{% endif %}
+	{% for num in page_obj.paginator.page_range %}
+		{% if num == page_obj.number %}
+			<span class="atual">{{ num }}</span>
+		{% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+			<a href="?{{ request.GET.urlencode }}&page={{ num }}">{{ num }}</a>
+		{% endif %}
+	{% endfor %}
+	{% if page_obj.has_next %}
+	<a href="?{{ request.GET.urlencode }}&page={{ page_obj.next_page_number }}">›</a>
+	<a href="?{{ request.GET.urlencode }}&page={{ page_obj.paginator.num_pages }}">»</a>
+{% endif %}
+
+</div>
+
+{% endif %}
+
+<script>
+function abrirMenu(){
+    document.getElementById("menuLateral").classList.toggle("aberto");
+}
+</script>
+
+{% if messages %}
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	<script>
+	{% for message in messages %}
+	Swal.fire({
+		title: 'Aviso',
+		text: '{{ message }}',
+		icon: '{{ message.tags }}',
+		confirmButtonText: 'OK'
+	});
+	{% endfor %}
+	</script>
+{% endif %}
+
+{% block extra_js %}{% endblock %}
+
+
+</body>
+
+
+</html>

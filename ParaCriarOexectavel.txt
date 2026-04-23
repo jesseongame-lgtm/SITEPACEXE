@@ -1,0 +1,38 @@
+python -m PyInstaller --onedir --noconsole --icon=logo.ico --add-data "pac;pac" --add-data "templates;templates" --add-data "media;media" --add-data "manage.py;." --name projetos app.py
+
+
+
+
+import webview
+import threading
+import os
+import sys
+import time
+
+# caminho
+if getattr(sys, 'frozen', False):
+    BASE_DIR = sys._MEIPASS
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+os.chdir(BASE_DIR)
+
+def start_django():
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'pac.settings')
+
+    from django.core.wsgi import get_wsgi_application
+    from waitress import serve   # 🔥 importante
+
+    application = get_wsgi_application()
+
+    print("🔥 Servidor rodando em http://127.0.0.1:8000")
+
+    serve(application, host='127.0.0.1', port=8000)
+
+# roda em thread
+threading.Thread(target=start_django, daemon=True).start()
+
+time.sleep(2)
+
+webview.create_window("Meu App", "http://127.0.0.1:8000")
+webview.start(gui='edgechromium', private_mode=False)

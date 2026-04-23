@@ -1,0 +1,742 @@
+{% extends "base.html" %}
+
+
+
+{% block title %}{{ projeto.cliente }}{% endblock %}
+
+
+
+{% block extra_css %}
+<style>
+	body {
+		font-family: Arial, Helvetica, sans-serif;
+		background-color: #f4f6f8;
+		padding: 30px;
+	}
+
+	h1 {
+		text-align: center;
+		margin-bottom: 25px;
+		color: #00529b;
+	}
+
+	.container {
+		max-width: 1200px;
+		margin: auto;
+	}
+
+	.projetos {
+		width: 100%;
+		border-collapse: collapse;
+		background: #fff;
+		box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+	}
+
+	.projetos th,
+	.projetos td {
+		padding: 14px 16px;
+		text-align: left;
+		border-bottom: 1px solid #ddd;
+	}
+
+	.projetos th {
+		width: 250px;
+		background-color: #00529b;
+		color: white;
+		text-transform: uppercase;
+		font-size: 13px;
+	}
+
+	.projetos tr:hover {
+		background-color: #f1f7ff;
+	}
+
+	.acoes {
+		margin-top: 20px;
+		display:flex;
+		align-items:center;
+		gap:10px;
+	}
+
+	.btn {
+		padding: 10px 18px;
+		border-radius: 4px;
+		text-decoration: none;
+		font-size: 14px;
+		color: white;
+	}
+
+	.btn-editar { background:#2e7d32; }
+	.btn-voltar { background:#00529b; }
+
+	.tag {
+		padding:4px 8px;
+		border-radius:4px;
+		font-size:12px;
+		font-weight:bold;
+	}
+
+	.ok { background:#c8e6c9; color:#256029; }
+	.no { background:#ffcdd2; color:#b71c1c; }
+	
+.campo {
+    padding: 8px 10px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #f9f9f9;
+    color: #333;
+}
+
+.copiavel {
+    cursor: pointer;
+}
+
+.copiavel:hover {
+    color: #00529b;
+}
+</style>
+{% endblock %}
+
+
+
+{% block content %}
+	<div class="container">
+	<table class="projetos">
+	<tbody>
+<tr>
+<th>Cliente</th>
+
+<td style="display:flex; align-items:center; justify-content:space-between;">
+
+<span 
+	onclick="copiarTexto('{{ projeto.cliente }}')" 
+	style="cursor:pointer;"
+	title="Clique para copiar">
+	{{ projeto.cliente }}
+</span>
+
+<a href="{% url 'ztpcr001' projeto.id %}"
+style="background:#00529b;color:white;padding:6px 14px;border-radius:4px;text-decoration:none;font-size:13px;">
+ZTPCR001
+</a>
+
+</td>
+</tr>
+
+	<tr>
+	<th>PEP</th>
+
+	<td style="display:flex; align-items:center; justify-content:space-between;">
+
+	<span 
+    onclick="copiarTexto('{{ projeto.pep }}')" 
+    style="cursor:pointer;"
+    title="Clique para copiar">
+    {{ projeto.pep }}
+	</span>
+
+	<a href="{% url 'cj20n' projeto.id %}"
+	style="background:#00529b;color:white;padding:6px 14px;border-radius:4px;text-decoration:none;font-size:13px;">
+	CJ20N
+	</a>
+
+	</td>
+	</tr>
+		<tr>
+			<th>Fert</th>
+			<td>
+			<span 
+				onclick="copiarTexto('{{ projeto.material }}')" 
+				style="cursor:pointer;"
+				title="Clique para copiar">
+				{{ projeto.material }}
+			</span>
+		</td>
+	</tr>
+	</tr>
+		<tr>
+			<th>Halb</th>
+			<td>
+			<span 
+				onclick="copiarTexto('{{ projeto.halb }}')" 
+				style="cursor:pointer;"
+				title="Clique para copiar">
+				{{ projeto.halb }}
+			</span>
+		</td>
+	</tr>
+	</tr>
+		<tr>
+			<th>Documento</th>
+			<td>
+			<span 
+				onclick="copiarTexto('{{ projeto.documento }}')" 
+				style="cursor:pointer;"
+				title="Clique para copiar">
+				{{ projeto.documento }}
+			</span>
+		</td>
+	</tr>
+	<tr><th>CJ Mecânico</th><td>{{ projeto.cjmecanico }}</td></tr>
+	<tr><th>Embalagem</th><td>{{ projeto.embalagem }}</td></tr>
+	<tr><th>OV</th><td>{{ projeto.ov }}</td></tr>
+	<tr><th>Claim</th><td>{{ projeto.claim }}</td></tr>
+	<tr><th>Modelo</th><td>{{ projeto.modelo }}</td></tr>
+	<tr><th>Projetista</th><td>{{ projeto.projetista }}</td></tr>
+	<tr><th>Pepista</th><td>{{ projeto.pepista }}</td></tr>
+	<tr><th>Observações</th><td style="white-space:pre-line;">{{ projeto.obs }}</td></tr>
+	<tr><th>Data de Criação</th><td>{{ projeto.criado_em|date:"d/m/Y H:i" }}</td></tr>
+	
+{% with dados=projeto.dados_tecnicos.first %}
+<tr>
+    <th>Dados Técnicos</th>
+    <td>
+        {% if dados %}
+            <div style="
+                display:flex;
+                flex-wrap:wrap;
+                gap:10px;
+            ">
+                {% if dados.regiao %}<span>{{ dados.regiao }}</span>{% endif %}
+                {% if dados.produto %}<span>{{ dados.produto }}</span>{% endif %}
+                {% if dados.correntenominal %}<span>{{ dados.correntenominal }}</span>{% endif %}
+                {% if dados.uout %}<span>{{ dados.uout }}</span>{% endif %}
+                {% if dados.materialtrafo %}<span>{{ dados.materialtrafo }}</span>{% endif %}
+                {% if dados.uin %}<span>{{ dados.uin }}</span>{% endif %}
+                {% if dados.idioma %}<span>{{ dados.idioma }}</span>{% endif %}
+                {% if dados.refrigeracao %}<span>{{ dados.refrigeracao }}</span>{% endif %}
+                {% if dados.protecaoentrada %}<span>{{ dados.protecaoentrada }}</span>{% endif %}
+                {% if dados.tipocapacitor %}<span>{{ dados.tipocapacitor }}</span>{% endif %}
+                {% if dados.tipocelula %}<span>{{ dados.tipocelula }}</span>{% endif %}
+                {% if dados.retificador %}<span>{{ dados.retificador }}</span>{% endif %}
+                {% if dados.filtrosaida %}<span>{{ dados.filtrosaida }}</span>{% endif %}
+                {% if dados.funcaoplc %}<span>{{ dados.funcaoplc }}</span>{% endif %}
+                {% if dados.fontecomando %}<span>{{ dados.fontecomando }}</span>{% endif %}
+                {% if dados.ups %}<span>{{ dados.ups }}</span>{% endif %}
+                {% if dados.redecomunicacao %}<span>{{ dados.redecomunicacao }}</span>{% endif %}
+                {% if dados.ihm %}<span>{{ dados.ihm }}</span>{% endif %}
+                {% if dados.transferencia %}<span>{{ dados.transferencia }}</span>{% endif %}
+                {% if dados.mestre_escravo %}<span>{{ dados.mestre_escravo }}</span>{% endif %}
+                {% if dados.certificacao %}<span>{{ dados.certificacao }}</span>{% endif %}
+                {% if dados.mecanica_especial %}<span>{{ dados.mecanica_especial }}</span>{% endif %}
+                {% if dados.entrada_cabos %}<span>{{ dados.entrada_cabos }}</span>{% endif %}
+                {% if dados.grau_protecao %}<span>{{ dados.grau_protecao }}</span>{% endif %}
+                {% if dados.abalo_sismico %}<span>{{ dados.abalo_sismico }}</span>{% endif %}
+                {% if dados.plano_pintura %}<span>{{ dados.plano_pintura }}</span>{% endif %}
+            </div>
+        {% else %}
+            <span style="color:#999;">Sem dados técnicos</span>
+        {% endif %}
+    </td>
+</tr>
+{% endwith %}
+	
+	<tr>
+		<th colspan="2" style="background:#eee;color:#333;text-align:center;">
+			Tarefas do Projeto
+		</th>
+	</tr>
+	<tr>
+		<th>
+			PCO -
+			{% if projeto.pco_data %}
+				{{ projeto.pco_data|date:"d/m/Y" }}
+			{% else %}
+				Não informado
+			{% endif %}
+			<br>
+			<br>
+			{% if projeto.pco %}
+				<span class="tag ok">Concluida</span>
+			{% else %}
+				<span class="tag no">Pendente</span>
+			{% endif %}
+			
+			{% if projeto.pco_status == "LIB" %}
+				<span class="tag ok">{{ projeto.pco_status }}</span>
+
+			{% elif projeto.pco_status == "ABER" %}
+				<span class="tag no">{{ projeto.pco_status }}</span>
+
+			{% elif projeto.pco_status == "ELAB" %}
+				<span class="tag ok">{{ projeto.pco_status }}</span>
+
+			{% endif %}
+		</th>
+		<td>
+			<br>{{ projeto.pco_comentario }}
+		</td>
+	</tr>
+	<tr>
+		<th>
+			L120 -
+			{% if projeto.l120_data %}
+				{{ projeto.l120_data|date:"d/m/Y" }}
+			{% else %}
+				Data não informada
+			{% endif %}
+			<br>
+			<br>
+			{% if projeto.l120 %}
+				<span class="tag ok">Concluida</span>
+			{% else %}
+				<span class="tag no">Pendente</span>
+			{% endif %}
+
+			{% if projeto.l120_status == "LIB" %}
+				<span class="tag ok">{{ projeto.l120_status }}</span>
+
+			{% elif projeto.l120_status == "ABER" %}
+				<span class="tag no">{{ projeto.l120_status }}</span>
+
+			{% elif projeto.l120_status == "ELAB" %}
+				<span class="tag ok">{{ projeto.l120_status }}</span>
+
+			{% endif %}
+		</th>
+		<td>
+			<br>{{ projeto.l120_comentario }}
+		</td>
+	</tr>
+
+	<tr>
+		<th>
+			L90 -
+			{% if projeto.l90_data %}
+				{{ projeto.l90_data|date:"d/m/Y" }}
+			{% else %}
+				Data não informada
+			{% endif %}
+			<br>
+			<br>
+			{% if projeto.l90 %}
+				<span class="tag ok">Concluida</span>
+			{% else %}
+				<span class="tag no">Pendente</span>
+			{% endif %}
+			
+			{% if projeto.l90_status == "LIB" %}
+				<span class="tag ok">{{ projeto.l90_status }}</span>
+
+			{% elif projeto.l90_status == "ABER" %}
+				<span class="tag no">{{ projeto.l90_status }}</span>
+
+			{% elif projeto.l90_status == "ELAB" %}
+				<span class="tag ok">{{ projeto.l90_status }}</span>
+
+			{% endif %}
+		</th>
+		<td>
+			<br>{{ projeto.l90_comentario }}
+		</td>
+	</tr>
+	<tr>
+		<th>
+			APT -
+			{% if projeto.apt_data %}
+				{{ projeto.apt_data|date:"d/m/Y" }}
+			{% else %}
+				Data não informada
+			{% endif %}
+			<br>
+			<br>
+			{% if projeto.apt %}
+				<span class="tag ok">Concluida</span>
+			{% else %}
+				<span class="tag no">Pendente</span>
+			{% endif %}
+
+			{% if projeto.apt_status == "LIB" %}
+				<span class="tag ok">{{ projeto.apt_status }}</span>
+
+			{% elif projeto.apt_status == "ABER" %}
+				<span class="tag no">{{ projeto.apt_status }}</span>
+
+			{% elif projeto.apt_status == "ELAB" %}
+				<span class="tag ok">{{ projeto.apt_status }}</span>
+
+			{% endif %}
+		</th>
+		<td>
+			<br>{{ projeto.apt_comentario }}
+		</td>
+	</tr>
+
+	<tr>
+		<th>
+			LOM -
+			{% if projeto.lom_data %}
+				{{ projeto.lom_data|date:"d/m/Y" }}
+			{% else %}
+				Data não informada
+			{% endif %}
+			<br>
+			<br>
+			{% if projeto.lom %}
+				<span class="tag ok">Concluida</span>
+			{% else %}
+				<span class="tag no">Pendente</span>
+			{% endif %}
+			
+			{% if projeto.lom_status == "LIB" %}
+				<span class="tag ok">{{ projeto.lom_status }}</span>
+
+			{% elif projeto.lom_status == "ABER" %}
+				<span class="tag no">{{ projeto.lom_status }}</span>
+
+			{% elif projeto.lom_status == "ELAB" %}
+				<span class="tag ok">{{ projeto.lom_status }}</span>
+
+			{% endif %}
+		</th>
+		<td>
+			<br>{{ projeto.lom_comentario }}
+		</td>
+	</tr>
+
+	<tr>
+		<th>
+			L60 -
+			{% if projeto.l60_data %}
+				{{ projeto.l60_data|date:"d/m/Y" }}
+			{% else %}
+				Data não informada
+			{% endif %}
+			<br>
+			<br>
+			{% if projeto.l60 %}
+				<span class="tag ok">Concluida</span>
+			{% else %}
+				<span class="tag no">Pendente</span>
+			{% endif %}
+			
+			{% if projeto.l60_status == "LIB" %}
+				<span class="tag ok">{{ projeto.l60_status }}</span>
+
+			{% elif projeto.l60_status == "ABER" %}
+				<span class="tag no">{{ projeto.l60_status }}</span>
+
+			{% elif projeto.l60_status == "ELAB" %}
+				<span class="tag ok">{{ projeto.l60_status }}</span>
+
+			{% endif %}
+		</th>
+		<td>
+			<br>{{ projeto.l60_comentario }}
+		</td>
+	</tr>
+
+	<tr>
+		<th>
+			L45 -
+			{% if projeto.l45_data %}
+				{{ projeto.l45_data|date:"d/m/Y" }}
+			{% else %}
+				Data não informada
+			{% endif %}
+			<br>
+			<br>
+			{% if projeto.l45 %}
+				<span class="tag ok">Concluida</span>
+			{% else %}
+				<span class="tag no">Pendente</span>
+			{% endif %}
+			
+			{% if projeto.l45_status == "LIB" %}
+				<span class="tag ok">{{ projeto.l45_status }}</span>
+
+			{% elif projeto.l45_status == "ABER" %}
+				<span class="tag no">{{ projeto.l45_status }}</span>
+
+			{% elif projeto.l45_status == "ELAB" %}
+				<span class="tag ok">{{ projeto.l45_status }}</span>
+
+			{% endif %}
+		</th>
+		<td>
+			<br>{{ projeto.l45_comentario }}
+		</td>
+	</tr>
+
+	<tr>
+		<th>
+			L30 -
+			{% if projeto.l30_data %}
+				{{ projeto.l30_data|date:"d/m/Y" }}
+			{% else %}
+				Data não informada
+			{% endif %}
+			<br>
+			<br>
+			{% if projeto.l30 %}
+				<span class="tag ok">Concluida</span>
+			{% else %}
+				<span class="tag no">Pendente</span>
+			{% endif %}
+			
+			{% if projeto.l30_status == "LIB" %}
+				<span class="tag ok">{{ projeto.l30_status }}</span>
+
+			{% elif projeto.l30_status == "ABER" %}
+				<span class="tag no">{{ projeto.l30_status }}</span>
+
+			{% elif projeto.l30_status == "ELAB" %}
+				<span class="tag ok">{{ projeto.l30_status }}</span>
+
+			{% endif %}
+		</th>
+		<td>
+			<br>{{ projeto.l30_comentario }}
+		</td>
+	</tr>
+
+	<tr>
+		<th>
+			PRF-
+			{% if projeto.prf_data %}
+				{{ projeto.prf_data|date:"d/m/Y" }}
+			{% else %}
+				Data não informada
+			{% endif %}
+			<br>
+			<br>
+			{% if projeto.prf %}
+				<span class="tag ok">Concluida</span>
+			{% else %}
+				<span class="tag no">Pendente</span>
+			{% endif %}
+			
+			{% if projeto.prf_status == "LIB" %}
+				<span class="tag ok">{{ projeto.prf_status }}</span>
+
+			{% elif projeto.prf_status == "ABER" %}
+				<span class="tag no">{{ projeto.prf_status }}</span>
+
+			{% elif projeto.prf_status == "ELAB" %}
+				<span class="tag ok">{{ projeto.prf_status }}</span>
+
+			{% endif %}
+		</th>
+		<td>
+			<br>{{ projeto.prf_comentario }}
+		</td>
+	</tr>
+
+	<tr>
+		<th>
+			PCE -
+			{% if projeto.pce_data %}
+				{{ projeto.pce_data|date:"d/m/Y" }}
+			{% else %}
+				Data não informada
+			{% endif %}
+			<br>
+			<br>
+			{% if projeto.pce %}
+				<span class="tag ok">Concluida</span>
+			{% else %}
+				<span class="tag no">Pendente</span>
+			{% endif %}
+			
+			{% if projeto.pce_status == "LIB" %}
+				<span class="tag ok">{{ projeto.pce_status }}</span>
+
+			{% elif projeto.pce_status == "ABER" %}
+				<span class="tag no">{{ projeto.pce_status }}</span>
+
+			{% elif projeto.pce_status == "ELAB" %}
+				<span class="tag ok">{{ projeto.pce_status }}</span>
+
+			{% endif %}
+		</th>
+		<td>
+			<br>{{ projeto.pce_comentario }}
+		</td>
+	</tr>
+
+	<tr>
+		<th>
+			AFA -
+			{% if projeto.afa_data %}
+				{{ projeto.afa_data|date:"d/m/Y" }}
+			{% else %}
+				Data não informada
+			{% endif %}
+			<br>
+			<br>
+			{% if projeto.afa %}
+				<span class="tag ok">Concluida</span>
+			{% else %}
+				<span class="tag no">Pendente</span>
+			{% endif %}
+			
+			{% if projeto.afa_status == "LIB" %}
+				<span class="tag ok">{{ projeto.afa_status }}</span>
+
+			{% elif projeto.afa_status == "ABER" %}
+				<span class="tag no">{{ projeto.afa_status }}</span>
+
+			{% elif projeto.afa_status == "ELAB" %}
+				<span class="tag ok">{{ projeto.afa_status }}</span>
+
+			{% endif %}
+		</th>
+		<td>
+			<br>{{ projeto.afa_comentario }}
+		</td>
+	</tr>
+
+	</tbody>
+	</table>
+
+<div style="
+    display:flex; 
+    flex-wrap:wrap; 
+    gap:20px; 
+    justify-content:center;
+    max-width:1200px;
+    margin:30px auto;
+">
+    
+    {% for arquivo in projeto.arquivos.all %}
+        
+        <div style="
+            width:200px; 
+            border:10px solid #e0e0e0; 
+            padding:12px; 
+            border-radius:12px; 
+            background:white; 
+            text-align:center;
+            box-shadow:0 2px 8px rgba(0,0,0,0.05);
+            transition:0.2s;
+        "
+        onmouseover="this.style.transform='scale(1.03)'"
+        onmouseout="this.style.transform='scale(1)'"
+        >
+            
+            {% if arquivo.arquivo %}
+                
+                {% with arquivo.arquivo.url|lower as url %}
+                    
+                    {% if url|slice:"-4:" == ".jpg" or url|slice:"-4:" == ".png" or url|slice:"-5:" == ".jpeg" %}
+                        
+                        <img src="{{ arquivo.arquivo.url }}" 
+                             style="
+                                width:100%; 
+                                height:130px; 
+                                object-fit:cover; 
+                                border-radius:8px; 
+                                margin-bottom:10px;
+                             ">
+                    
+                    {% elif url|slice:"-4:" == ".pdf" %}
+                        <div style="
+                            height:130px; 
+                            display:flex; 
+                            align-items:center; 
+                            justify-content:center; 
+                            background:#ffecec; 
+                            border-radius:8px; 
+                            margin-bottom:10px;
+                            font-size:18px;
+                        ">
+                            📕 PDF
+                        </div>
+
+                    {% elif url|slice:"-5:" == ".docx" or url|slice:"-4:" == ".doc" %}
+                        <div style="
+                            height:130px; 
+                            display:flex; 
+                            align-items:center; 
+                            justify-content:center; 
+                            background:#e6f0ff; 
+                            border-radius:8px; 
+                            margin-bottom:10px;
+                            font-size:18px;
+                        ">
+                            📝 WORD
+                        </div>
+
+                    {% elif url|slice:"-5:" == ".xlsx" or url|slice:"-4:" == ".xls" %}
+                        <div style="
+                            height:130px; 
+                            display:flex; 
+                            align-items:center; 
+                            justify-content:center; 
+                            background:#e6ffe6; 
+                            border-radius:8px; 
+                            margin-bottom:10px;
+                            font-size:18px;
+                        ">
+                            📊 EXCEL
+                        </div>
+
+                    {% else %}
+                        <div style="
+                            height:130px; 
+                            display:flex; 
+                            align-items:center; 
+                            justify-content:center; 
+                            background:#f1f1f1; 
+                            border-radius:8px; 
+                            margin-bottom:10px;
+                            font-size:18px;
+                        ">
+                            📁 ARQUIVO
+                        </div>
+                    {% endif %}
+
+                {% endwith %}
+
+                <a href="{{ arquivo.arquivo.url }}" target="_blank"
+                   style="
+                        display:block;
+                        font-size:14px;
+                        color:#333;
+                        text-decoration:none;
+                        word-break:break-word;
+                   ">
+                    {{ arquivo.nome_original }}
+                </a>
+
+            {% else %}
+                <p style="color:red;">Arquivo inválido</p>
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+        <p style="text-align:center; width:100%;">Nenhum arquivo enviado.</p>
+    {% endfor %}
+
+</div>
+
+	
+
+	<div class="acoes">
+
+		<!-- EDITAR -->
+		<a href="{% url 'projeto_editar' projeto.id %}" class="btn btn-editar">
+			✏️ Editar
+		</a>
+
+		<div style="flex:1;"></div>
+
+		<!-- VOLTAR -->
+		<a href="{% url 'planilhatarefas' %}" class="btn btn-voltar">
+			← Voltar
+		</a>
+
+	</div>
+
+	</div>
+	
+<script>
+function copiarTexto(texto) {
+    navigator.clipboard.writeText(texto).then(function() {
+    });
+}
+</script>
+{% endblock %}
+

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+	{% load static %}
+	<link rel="icon" type="image/png" href="{% static 'img/logo.png' %}">
+    <title>Projeto {{ projeto.material }}</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f8;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #00529b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .projetos {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .projetos th,
+        .projetos td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .projetos th {
+            width: 250px;
+            background-color: #00529b;
+            color: white;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        .projetos tr:hover {
+            background-color: #f1f7ff;
+        }
+
+        .acoes {
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        .acoes a {
+            padding: 10px 18px;
+            background-color: #00529b;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .acoes a:hover {
+            background-color: #003f7d;
+        }
+		.ecm-input {
+			width: 140px;
+			font-size: 13px;
+			padding: 3px 6px;
+			margin-top: 4px;
+		}
+    </style>
+</head>
+<body>
+
+<h1>Adicionar Projeto</h1>
+
+<div class="container">
+{% if messages %}
+    {% for message in messages %}
+        <div style="color:red; margin-bottom:10px;">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+<form method="post">
+    {% csrf_token %}
+ 
+    <table class="projetos">
+        <tbody>
+			
+			<!-- DADOS DO PROJETO -->
+			<tr>
+				<th>Cliente</th>
+				<td><input type="text" name="cliente" value="{{ projeto.cliente }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>PEP</th>
+				<td><input type="text" name="pep" value="{{ projeto.pep }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>Material</th>
+				<td><input type="text" name="material" value="{{ projeto.material }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>HALB</th>
+				<td><input type="text" name="halb" value="{{ projeto.halb }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>Documento</th>
+				<td><input type="text" name="documento" value="{{ projeto.documento }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>CJ Mecânico</th>
+				<td><input type="text" name="cjmecanico" value="{{ projeto.cjmecanico }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>Embalagem</th>
+				<td><input type="text" name="embalagem" value="{{ projeto.embalagem }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>OV</th>
+				<td><input type="text" name="ov" value="{{ projeto.ov }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>Claim</th>
+				<td><input type="text" name="claim" value="{{ projeto.claim }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>Modelo</th>
+				<td><input type="text" name="modelo" value="{{ projeto.modelo }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>Projetista</th>
+				<td><input type="text" name="projetista" value="{{ projeto.projetista }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>Observações</th>
+				<td>
+					<textarea name="obs" rows="3" style="width:100%;" spellcheck="false">{{ projeto.obs }}</textarea>
+				</td>
+			</tr>
+        </tbody>
+    </table>
+
+	<div class="acoes"
+		 style="display:flex;align-items:center;gap:10px;">
+
+		<!-- SALVAR (lado direito) -->
+		<button type="submit"
+			style="padding:10px 18px;background:#00529b;color:#fff;border:none;border-radius:4px;">
+			Adicionar
+		</button>
+
+		<!-- ESPAÇADOR -->
+		<div style="flex:1;"></div>
+
+		<a href="{% url 'planilha' %}" style="margin-left:15px;">
+			← Voltar para lista
+		</a>
+	</div>
+
+
+</form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,725 @@
+{% extends "base.html" %}
+
+
+
+{% block title %}{{ projeto.cliente }}{% endblock %}
+
+
+
+{% block extra_css %}
+<style>
+	h1 {
+		text-align: center;
+		margin-bottom: 25px;
+		color: #00529b;
+	}
+
+	.container {
+		max-width: 1200px;
+		margin: auto;
+	}
+
+	.projetos {
+		width: 100%;
+		border-collapse: collapse;
+		background: #fff;
+		box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+	}
+
+	.projetos th,
+	.projetos td {
+		padding: 14px 16px;
+		text-align: left;
+		border-bottom: 1px solid #ddd;
+	}
+
+	.projetos th {
+		width: 250px;
+		background-color: #00529b;
+		color: white;
+		text-transform: uppercase;
+		font-size: 13px;
+	}
+
+	.projetos tr:hover {
+		background-color: #f1f7ff;
+	}
+
+	.acoes {
+		margin-top: 20px;
+		text-align: right;
+	}
+
+	.acoes a {
+		padding: 10px 18px;
+		background-color: #00529b;
+		color: white;
+		text-decoration: none;
+		border-radius: 4px;
+		font-size: 14px;
+	}
+
+	.acoes a:hover {
+		background-color: #003f7d;
+	}
+	.ecm-input {
+		width: 140px;
+		font-size: 13px;
+		padding: 3px 6px;
+		margin-top: 4px;
+	}
+
+	.checklist-container {
+		margin-top: 5px;
+		margin-bottom: 10px;
+	}
+
+	.checklist-header {
+		cursor: pointer;
+		font-weight: bold;
+		background: #f2f2f2;
+		padding: 6px;
+		border-radius: 5px;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.checklist-body {
+		display: none;
+		padding: 8px;
+		background: #fafafa;
+		border-left: 3px solid #007bff;
+		margin-top: 5px;
+		border-radius: 4px;
+	}
+
+	.seta {
+		transition: transform 0.2s ease;
+	}
+
+	.seta.aberta {
+		transform: rotate(90deg);
+	}
+	
+.grid-dados {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 por linha */
+    gap: 10px;
+}
+
+.grid-dados input {
+    padding: 8px 10px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.grid-dados input:focus {
+    border-color: #00529b;
+    box-shadow: 0 0 3px rgba(0,82,155,0.3);
+}
+</style>
+{% endblock %}
+
+
+
+{% block content %}
+
+<div class="container">
+<form method="post">
+    {% csrf_token %}
+    <table class="projetos">
+        <tbody>
+
+			<!-- DADOS DO PROJETO -->
+			<tr>
+				<th>Cliente</th>
+				<td><input type="text" name="cliente" value="{{ projeto.cliente }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>PEP</th>
+				<td><input type="text" name="pep" value="{{ projeto.pep }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>Material</th>
+				<td><input type="text" name="material" value="{{ projeto.material }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>HALB</th>
+				<td><input type="text" name="halb" value="{{ projeto.halb }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>Documento</th>
+				<td><input type="text" name="documento" value="{{ projeto.documento }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>CJ Mecânico</th>
+				<td><input type="text" name="cjmecanico" value="{{ projeto.cjmecanico }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>Embalagem</th>
+				<td><input type="text" name="embalagem" value="{{ projeto.embalagem }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>OV</th>
+				<td><input type="text" name="ov" value="{{ projeto.ov }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>Claim</th>
+				<td><input type="text" name="claim" value="{{ projeto.claim }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>Modelo</th>
+				<td><input type="text" name="modelo" value="{{ projeto.modelo }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>Projetista</th>
+				<td><input type="text" name="projetista" value="{{ projeto.projetista }}" style="width:100%;"></td>
+			</tr>
+
+			<tr>
+				<th>Observações</th>
+				<td>
+					<textarea name="obs" rows="3" style="width:100%;" spellcheck="false">{{ projeto.obs }}</textarea>
+				</td>
+			</tr>
+			
+
+			<tr>
+				<th>Data de Criação</th>
+				<td>{{ projeto.criado_em|date:"d/m/Y H:i" }}</td>
+			</tr>
+			
+<tr>
+    <th>Dados Técnicos</th>
+    <td>
+<div class="grid-dados">
+
+    <input type="text" name="regiao"
+           placeholder="Região"
+           value="{{ dados.regiao|default:'' }}">
+
+    <input type="text" name="produto"
+           placeholder="Produto"
+           value="{{ dados.produto|default:'' }}">
+
+    <input type="text" name="correntenominal"
+           placeholder="Corrente Nominal"
+           value="{{ dados.correntenominal|default:'' }}">
+
+    <input type="text" name="uout"
+           placeholder="Uout"
+           value="{{ dados.uout|default:'' }}">
+
+    <input type="text" name="materialtrafo"
+           placeholder="Material Trafo"
+           value="{{ dados.materialtrafo|default:'' }}">
+
+    <input type="text" name="uin"
+           placeholder="Uin"
+           value="{{ dados.uin|default:'' }}">
+
+    <input type="text" name="idioma"
+           placeholder="Idioma"
+           value="{{ dados.idioma|default:'' }}">
+
+    <input type="text" name="refrigeracao"
+           placeholder="Refrigeração"
+           value="{{ dados.refrigeracao|default:'' }}">
+
+    <input type="text" name="protecaoentrada"
+           placeholder="Proteção Entrada"
+           value="{{ dados.protecaoentrada|default:'' }}">
+
+    <input type="text" name="tipocapacitor"
+           placeholder="Tipo Capacitor"
+           value="{{ dados.tipocapacitor|default:'' }}">
+
+    <input type="text" name="tipocelula"
+           placeholder="Tipo Célula"
+           value="{{ dados.tipocelula|default:'' }}">
+
+    <input type="text" name="retificador"
+           placeholder="Retificador"
+           value="{{ dados.retificador|default:'' }}">
+
+    <input type="text" name="filtrosaida"
+           placeholder="Filtro Saída"
+           value="{{ dados.filtrosaida|default:'' }}">
+
+    <input type="text" name="funcaoplc"
+           placeholder="Função PLC"
+           value="{{ dados.funcaoplc|default:'' }}">
+
+    <input type="text" name="fontecomando"
+           placeholder="Fonte Comando"
+           value="{{ dados.fontecomando|default:'' }}">
+
+    <input type="text" name="ups"
+           placeholder="UPS"
+           value="{{ dados.ups|default:'' }}">
+
+    <input type="text" name="redecomunicacao"
+           placeholder="Rede Comunicação"
+           value="{{ dados.redecomunicacao|default:'' }}">
+
+    <input type="text" name="ihm"
+           placeholder="IHM"
+           value="{{ dados.ihm|default:'' }}">
+
+    <input type="text" name="transferencia"
+           placeholder="Transferência"
+           value="{{ dados.transferencia|default:'' }}">
+
+    <input type="text" name="mestre_escravo"
+           placeholder="Mestre/Escravo"
+           value="{{ dados.mestre_escravo|default:'' }}">
+
+    <input type="text" name="certificacao"
+           placeholder="Certificação"
+           value="{{ dados.certificacao|default:'' }}">
+
+    <input type="text" name="mecanica_especial"
+           placeholder="Mecânica Especial"
+           value="{{ dados.mecanica_especial|default:'' }}">
+
+    <input type="text" name="entrada_cabos"
+           placeholder="Entrada Cabos"
+           value="{{ dados.entrada_cabos|default:'' }}">
+
+    <input type="text" name="grau_protecao"
+           placeholder="Grau Proteção"
+           value="{{ dados.grau_protecao|default:'' }}">
+
+    <input type="text" name="abalo_sismico"
+           placeholder="Abalo Sísmico"
+           value="{{ dados.abalo_sismico|default:'' }}">
+
+    <input type="text" name="plano_pintura"
+           placeholder="Plano Pintura"
+           value="{{ dados.plano_pintura|default:'' }}">
+
+</div>
+    </td>
+</tr>
+			
+            <!-- SEPARADOR -->
+            <tr>
+                <th colspan="2" style="background:#eee;color:#333;text-align:center;">
+                    Tarefas do Projeto
+                </th>
+            </tr>
+
+			<tr>
+				<th>
+					<input type="checkbox" name="pco" {% if projeto.pco %}checked{% endif %}>
+					PCO
+				</th>
+				<td>
+					<textarea name="pco_comentario" rows="2" style="width:100%;" spellcheck="false">
+						{{ projeto.pco_comentario }}
+					</textarea>
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2">
+					<div class="checklist-container">
+						<div class="checklist-header" onclick="toggleChecklist(this)">
+							<span>Checklist PCO</span>
+							<span class="seta">▶</span>
+						</div>
+						<div class="checklist-body">
+							{% for item in projeto.pco_checklist %}
+								<label>
+									<input type="checkbox"
+										   name="pco_item_{{ forloop.counter0 }}"
+										   {% if item.feito %}checked{% endif %}>
+									{{ item.nome }}
+								</label><br>
+							{% endfor %}
+						</div>
+					</div>
+				</td>
+			</tr>
+
+            <!-- L120 -->
+            <tr>
+                <th>
+                    <input type="checkbox" name="l120" {% if projeto.l120 %}checked{% endif %}>
+                    L120
+                </th>
+                <td>
+                    <textarea name="l120_comentario" rows="2" style="width:100%;" spellcheck="false">{{ projeto.l120_comentario }}</textarea>
+                </td>
+            </tr>
+			<tr>
+				<td colspan="2">
+					<div class="checklist-container">
+						<div class="checklist-header" onclick="toggleChecklist(this)">
+							<span>Checklist L120</span>
+							<span class="seta">▶</span>
+						</div>
+						<div class="checklist-body">
+							{% for item in projeto.l120_checklist %}
+								<label>
+									<input type="checkbox"
+										   name="l120_item_{{ forloop.counter0 }}"
+										   {% if item.feito %}checked{% endif %}>
+									{{ item.nome }}
+								</label><br>
+							{% endfor %}
+						</div>
+					</div>
+				</td>
+			</tr>
+
+            <!-- L90 -->
+            <tr>
+                <th>
+                    <input type="checkbox" name="l90" {% if projeto.l90 %}checked{% endif %}>
+                    L90
+                </th>
+                <td>
+                    <textarea name="l90_comentario" rows="2" style="width:100%;" spellcheck="false">{{ projeto.l90_comentario }}</textarea>
+                </td>
+            </tr>
+			<tr>
+				<td colspan="2">
+					<div class="checklist-container">
+						<div class="checklist-header" onclick="toggleChecklist(this)">
+							<span>Checklist L90</span>
+							<span class="seta">▶</span>
+						</div>
+						<div class="checklist-body">
+							{% for item in projeto.l90_checklist %}
+								<label>
+									<input type="checkbox"
+										   name="l90_item_{{ forloop.counter0 }}"
+										   {% if item.feito %}checked{% endif %}>
+									{{ item.nome }}
+								</label><br>
+							{% endfor %}
+						</div>
+					</div>
+				</td>
+			</tr>
+			
+            <!-- APT -->
+            <tr>
+                <th>
+                    <input type="checkbox" name="apt" {% if projeto.apt %}checked{% endif %}>
+                    APT
+                </th>
+                <td>
+                    <textarea name="l90_comentario" rows="2" style="width:100%;" spellcheck="false">{{ projeto.apt_comentario }}</textarea>
+                </td>
+            </tr>
+			<tr>
+				<td colspan="2">
+					<div class="checklist-container">
+						<div class="checklist-header" onclick="toggleChecklist(this)">
+							<span>Checklist APT</span>
+							<span class="seta">▶</span>
+						</div>
+						<div class="checklist-body">
+							{% for item in projeto.apt_checklist %}
+								<label>
+									<input type="checkbox"
+										   name="apt_item_{{ forloop.counter0 }}"
+										   {% if item.feito %}checked{% endif %}>
+									{{ item.nome }}
+								</label><br>
+							{% endfor %}
+						</div>
+					</div>
+				</td>
+			</tr>
+
+            <!-- LOM -->
+            <tr>
+                <th>
+                    <input type="checkbox" name="lom" {% if projeto.lom %}checked{% endif %}>
+                    LOM
+                </th>
+                <td>
+                    <textarea name="lom_comentario" rows="2" style="width:100%;" spellcheck="false">{{ projeto.lom_comentario }}</textarea>
+                </td>
+            </tr>
+			<tr>
+				<td colspan="2">
+					<div class="checklist-container">
+						<div class="checklist-header" onclick="toggleChecklist(this)">
+							<span>Checklist LOM</span>
+							<span class="seta">▶</span>
+						</div>
+						<div class="checklist-body">
+							{% for item in projeto.lom_checklist %}
+								<label>
+									<input type="checkbox"
+										   name="lom_item_{{ forloop.counter0 }}"
+										   {% if item.feito %}checked{% endif %}>
+									{{ item.nome }}
+								</label><br>
+							{% endfor %}
+						</div>
+					</div>
+				</td>
+			</tr>
+
+            <!-- L60 -->
+            <tr>
+                <th>
+                    <input type="checkbox" name="l60" {% if projeto.l60 %}checked{% endif %}>
+                    L60
+                </th>
+                <td>
+                    <textarea name="l60_comentario" rows="2" style="width:100%;" spellcheck="false">{{ projeto.l60_comentario }}</textarea>
+                </td>
+            </tr>
+			<tr>
+				<td colspan="2">
+					<div class="checklist-container">
+						<div class="checklist-header" onclick="toggleChecklist(this)">
+							<span>Checklist L60</span>
+							<span class="seta">▶</span>
+						</div>
+						<div class="checklist-body">
+							{% for item in projeto.l60_checklist %}
+								<label>
+									<input type="checkbox"
+										   name="l60_item_{{ forloop.counter0 }}"
+										   {% if item.feito %}checked{% endif %}>
+									{{ item.nome }}
+								</label><br>
+							{% endfor %}
+						</div>
+					</div>
+				</td>
+			</tr>
+
+            <!-- L45 -->
+            <tr>
+                <th>
+                    <input type="checkbox" name="l45" {% if projeto.l45 %}checked{% endif %}>
+                    L45
+                </th>
+                <td>
+                    <textarea name="l45_comentario" rows="2" style="width:100%;" spellcheck="false">{{ projeto.l45_comentario }}</textarea>
+                </td>
+            </tr>
+			<tr>
+				<td colspan="2">
+					<div class="checklist-container">
+						<div class="checklist-header" onclick="toggleChecklist(this)">
+							<span>Checklist L45</span>
+							<span class="seta">▶</span>
+						</div>
+						<div class="checklist-body">
+							{% for item in projeto.l45_checklist %}
+								<label>
+									<input type="checkbox"
+										   name="l45_item_{{ forloop.counter0 }}"
+										   {% if item.feito %}checked{% endif %}>
+									{{ item.nome }}
+								</label><br>
+							{% endfor %}
+						</div>
+					</div>
+				</td>
+			</tr>
+
+            <!-- L30 -->
+            <tr>
+                <th>
+                    <input type="checkbox" name="l30" {% if projeto.l30 %}checked{% endif %}>
+                    L30
+                </th>
+                <td>
+                    <textarea name="l30_comentario" rows="2" style="width:100%;" spellcheck="false">{{ projeto.l30_comentario }}</textarea>
+                </td>
+            </tr>
+			<tr>
+				<td colspan="2">
+					<div class="checklist-container">
+						<div class="checklist-header" onclick="toggleChecklist(this)">
+							<span>Checklist L30</span>
+							<span class="seta">▶</span>
+						</div>
+						<div class="checklist-body">
+							{% for item in projeto.l30_checklist %}
+								<label>
+									<input type="checkbox"
+										   name="l30_item_{{ forloop.counter0 }}"
+										   {% if item.feito %}checked{% endif %}>
+									{{ item.nome }}
+								</label><br>
+							{% endfor %}
+						</div>
+					</div>
+				</td>
+			</tr>
+
+            <!-- PRF -->
+            <tr>
+                <th>
+                    <input type="checkbox" name="prf" {% if projeto.prf %}checked{% endif %}>
+                    PRF
+                </th>
+                <td>
+                    <textarea name="prf_comentario" rows="2" style="width:100%;" spellcheck="false">{{ projeto.prf_comentario }}</textarea>
+                </td>
+            </tr>
+				<tr>
+					<td colspan="2">
+						<div class="checklist-container">
+							<div class="checklist-header" onclick="toggleChecklist(this)">
+								<span>Checklist PRF</span>
+								<span class="seta">▶</span>
+							</div>
+							<div class="checklist-body">
+								<br>
+								{% for item in projeto.prf_checklist %}
+									<label>
+										<input type="checkbox"
+											   name="prf_item_{{ forloop.counter0 }}"
+											   {% if item.feito %}checked{% endif %}>
+										{{ item.nome }}
+									</label><br><br>
+								{% endfor %}
+							</div>
+						</div>
+					</td>
+				</tr>
+			</tr>
+			
+            <!-- PCE -->
+            <tr>
+                <th>
+                    <input type="checkbox" name="pce" {% if projeto.pce %}checked{% endif %}>
+                    PCE
+                </th>
+                <td>
+                    <textarea name="pce_comentario" rows="2" style="width:100%;" spellcheck="false">{{ projeto.pce_comentario }}</textarea>
+                </td>
+            </tr>
+				<tr>
+					<td colspan="2">
+						<div class="checklist-container">
+							<div class="checklist-header" onclick="toggleChecklist(this)">
+								<span>Checklist PCE</span>
+								<span class="seta">▶</span>
+							</div>
+							<div class="checklist-body">
+								<br>
+								{% for item in projeto.pce_checklist %}
+									<label>
+										<input type="checkbox"
+											   name="pce_item_{{ forloop.counter0 }}"
+											   {% if item.feito %}checked{% endif %}>
+										{{ item.nome }}
+									</label><br><br>
+								{% endfor %}
+							</div>
+						</div>
+					</td>
+				</tr>
+			</tr>
+
+            <!-- AFA -->
+            <tr>
+                <th>
+                    <input type="checkbox" name="afa" {% if projeto.afa %}checked{% endif %}>
+                    AFA
+                </th>
+                <td>
+                    <textarea name="afa_comentario" rows="2" style="width:100%;" spellcheck="false">{{ projeto.afa_comentario }}</textarea>
+                </td>
+            </tr>
+				<tr>
+					<td colspan="2">
+						<div class="checklist-container">
+							<div class="checklist-header" onclick="toggleChecklist(this)">
+								<span>Checklist AFA</span>
+								<span class="seta">▶</span>
+							</div>
+							<div class="checklist-body">
+								<br>
+								{% for item in projeto.afa_checklist %}
+									<label>
+										<input type="checkbox"
+											   name="afa_item_{{ forloop.counter0 }}"
+											   {% if item.feito %}checked{% endif %}>
+										{{ item.nome }}
+									</label><br><br>
+								{% endfor %}
+							</div>
+						</div>
+					</td>
+				</tr>
+			</tr>
+        </tbody>
+    </table>
+
+	<div class="acoes"
+		 style="display:flex;align-items:center;gap:10px;">
+
+		<!-- SALVAR (lado direito) -->
+		<button type="submit"
+			style="padding:10px 18px;background:#00529b;color:#fff;border:none;border-radius:4px;">
+			💾 Salvar
+		</button>
+
+		<!-- LIXEIRA (fica à esquerda) -->
+		<button type="submit"
+			name="excluir_projeto"
+			value="1"
+			onclick="return confirm('Tem certeza que deseja excluir este projeto? Essa ação não pode ser desfeita.')"
+			style="padding:10px 14px;background:#c62828;color:#fff;border:none;border-radius:4px;">
+			🗑️
+		</button>
+
+		<!-- ESPAÇADOR -->
+		<div style="flex:1;"></div>
+
+		<!-- VOLTAR -->
+		<a href="{% url 'projeto_detalhe' projeto.id %}" class="btn btn-voltar">
+			← Voltar
+		</a>
+	</div>
+
+
+</form>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</body>
+<script>
+function toggleChecklist(element) {
+    const body = element.nextElementSibling;
+    const seta = element.querySelector('.seta');
+
+    if (body.style.display === "block") {
+        body.style.display = "none";
+        seta.classList.remove("aberta");
+    } else {
+        body.style.display = "block";
+        seta.classList.add("aberta");
+    }
+}
+</script>
+</html>
+{% endblock %}

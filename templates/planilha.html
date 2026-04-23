@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+
+{% block title %}📊 Planilha referência{% endblock %}
+
+{% block extra_css %}
+<style>
+
+/* =============================
+   CONTAINER
+============================= */
+.planilha-container{
+    padding:20px;
+}
+
+/* =============================
+   TABELA
+============================= */
+.planilha-wrapper{
+    overflow-x:auto;
+}
+
+thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1; /* diminui */
+}
+
+.planilha-table{
+    min-width:2200px;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    border-radius:8px;
+    overflow:hidden;
+}
+
+/* HEADER */
+.planilha-table th{
+    background:#00529b;
+    color:white;
+    padding:10px;
+    font-size:13px;
+    text-align:left;
+    position:sticky;
+    top:0;
+    z-index:2;
+}
+
+/* CELLS */
+.planilha-table td{
+    padding:10px;
+    border-bottom:1px solid #eee;
+    font-size:13px;
+    white-space:nowrap;
+}
+
+/* HOVER */
+.planilha-table tr:hover{
+    background:#f5f9ff;
+}
+
+/* =============================
+   FILTROS
+============================= */
+.planilha-filtros{
+    background:#eef5ff;
+}
+
+.planilha-input{
+    width:100px;
+    padding:5px;
+    border:1px solid #ccc;
+    border-radius:4px;
+    font-size:12px;
+}
+
+/* =============================
+   BOTÕES
+============================= */
+.planilha-btn{
+    padding:6px 10px;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    font-size:12px;
+    text-decoration:none;
+    display:inline-block;
+}
+
+.planilha-btn-buscar{
+    background:#00529b;
+    color:white;
+}
+
+.planilha-btn-limpar{
+    background:#777;
+    color:white;
+}
+
+.planilha-btn-add{
+    background:#2e7d32;
+    color:white;
+}
+
+/* =============================
+   STATUS
+============================= */
+.planilha-status{
+    font-weight:bold;
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="planilha-container">
+
+<form method="get">
+
+<div class="planilha-wrapper">
+
+<table class="planilha-table">
+
+<thead>
+<tr>
+
+<th>Cliente</th>
+<th>PEP</th>
+<th>Material</th>
+<th>Modelo</th>
+<th>Projetista</th>
+
+<th>Produto</th>
+<th>In</th>
+<th>Uout</th>
+<th>Material Trafo</th>
+<th>Uin</th>
+<th>Idioma</th>
+<th>Refrigeração</th>
+<th>Proteção Entrada</th>
+<th>Tipo Capacitor</th>
+<th>Tipo Célula</th>
+<th>Retificador</th>
+<th>Filtro Saída</th>
+<th>Função PLC</th>
+<th>Fonte Comando</th>
+<th>UPS</th>
+<th>Rede Comunicação</th>
+<th>IHM</th>
+<th>Transferência</th>
+<th>Mestre/Escravo</th>
+<th>Certificação</th>
+<th>Mecânica Especial</th>
+<th>Entrada Cabos</th>
+<th>Grau Proteção</th>
+<th>Abalo Sísmico</th>
+<th>Plano Pintura</th>
+
+<th>Data</th>
+<th>Status</th>
+
+</tr>
+</thead>
+
+<tbody>
+
+<!-- =============================
+     FILTROS
+============================= -->
+<tr class="planilha-filtros">
+
+<td><input class="planilha-input" name="cliente" value="{{ request.GET.cliente|default:'' }}"></td>
+<td><input class="planilha-input" name="pep" value="{{ request.GET.pep|default:'' }}"></td>
+<td><input class="planilha-input" name="material" value="{{ request.GET.material|default:'' }}"></td>
+<td><input class="planilha-input" name="modelo" value="{{ request.GET.modelo|default:'' }}"></td>
+<td><input class="planilha-input" name="projetista" value="{{ request.GET.projetista|default:'' }}"></td>
+
+<td><input class="planilha-input" name="produto" value="{{ request.GET.produto|default:'' }}"></td>
+<td><input class="planilha-input" name="in" value="{{ request.GET.in|default:'' }}"></td>
+<td><input class="planilha-input" name="uout" value="{{ request.GET.uout|default:'' }}"></td>
+<td><input class="planilha-input" name="material_trafo" value="{{ request.GET.material_trafo|default:'' }}"></td>
+<td><input class="planilha-input" name="uin" value="{{ request.GET.uin|default:'' }}"></td>
+<td><input class="planilha-input" name="idioma" value="{{ request.GET.idioma|default:'' }}"></td>
+<td><input class="planilha-input" name="refrigeracao" value="{{ request.GET.refrigeracao|default:'' }}"></td>
+<td><input class="planilha-input" name="protecao" value="{{ request.GET.protecao|default:'' }}"></td>
+<td><input class="planilha-input" name="capacitor" value="{{ request.GET.capacitor|default:'' }}"></td>
+<td><input class="planilha-input" name="celula" value="{{ request.GET.celula|default:'' }}"></td>
+<td><input class="planilha-input" name="retificador" value="{{ request.GET.retificador|default:'' }}"></td>
+<td><input class="planilha-input" name="filtro_saida" value="{{ request.GET.filtro_saida|default:'' }}"></td>
+<td><input class="planilha-input" name="funcao_plc" value="{{ request.GET.funcao_plc|default:'' }}"></td>
+<td><input class="planilha-input" name="fonte_comando" value="{{ request.GET.fonte_comando|default:'' }}"></td>
+<td><input class="planilha-input" name="ups" value="{{ request.GET.ups|default:'' }}"></td>
+<td><input class="planilha-input" name="rede" value="{{ request.GET.rede|default:'' }}"></td>
+<td><input class="planilha-input" name="ihm" value="{{ request.GET.ihm|default:'' }}"></td>
+<td><input class="planilha-input" name="transferencia" value="{{ request.GET.transferencia|default:'' }}"></td>
+<td><input class="planilha-input" name="mestre" value="{{ request.GET.mestre|default:'' }}"></td>
+<td><input class="planilha-input" name="certificacao" value="{{ request.GET.certificacao|default:'' }}"></td>
+<td><input class="planilha-input" name="mecanica" value="{{ request.GET.mecanica|default:'' }}"></td>
+<td><input class="planilha-input" name="cabos" value="{{ request.GET.cabos|default:'' }}"></td>
+<td><input class="planilha-input" name="grau_protecao" value="{{ request.GET.grau_protecao|default:'' }}"></td>
+<td><input class="planilha-input" name="abalo" value="{{ request.GET.abalo|default:'' }}"></td>
+<td><input class="planilha-input" name="pintura" value="{{ request.GET.pintura|default:'' }}"></td>
+
+<td>
+<button type="submit" class="planilha-btn planilha-btn-buscar">🔎</button>
+<a href="{% url 'planilha' %}" class="planilha-btn planilha-btn-limpar">✖</a>
+</td>
+
+<td>
+<a href="{% url 'addprojeto' %}" class="planilha-btn planilha-btn-add">➕</a>
+</td>
+
+</tr>
+
+<!-- =============================
+     LISTAGEM
+============================= -->
+
+{% for item in projetos %}
+
+<tr onclick="window.location='{% url 'projeto_detalhe' item.projeto.id %}'"
+    style="cursor:pointer;">
+
+<td>{{ item.projeto.cliente }}</td>
+<td>{{ item.projeto.pep }}</td>
+<td>{{ item.projeto.material }}</td>
+<td>{{ item.projeto.modelo }}</td>
+<td>{{ item.projeto.projetista }}</td>
+
+<td>{{ item.dados.produto|default:"" }}</td>
+<td>{{ item.dados.correntenominal|default:"" }}</td>
+<td>{{ item.dados.uout|default:"" }}</td>
+<td>{{ item.dados.materialtrafo|default:"" }}</td>
+<td>{{ item.dados.uin|default:"" }}</td>
+<td>{{ item.dados.idioma|default:"" }}</td>
+<td>{{ item.dados.refrigeracao|default:"" }}</td>
+<td>{{ item.dados.protecaoentrada|default:"" }}</td>
+<td>{{ item.dados.tipocapacitor|default:"" }}</td>
+<td>{{ item.dados.tipocelula|default:"" }}</td>
+<td>{{ item.dados.retificador|default:"" }}</td>
+<td>{{ item.dados.filtrosaida|default:"" }}</td>
+<td>{{ item.dados.funcaoplc|default:"" }}</td>
+<td>{{ item.dados.fontecomando|default:"" }}</td>
+<td>{{ item.dados.ups|default:"" }}</td>
+<td>{{ item.dados.redecomunicacao|default:"" }}</td>
+<td>{{ item.dados.ihm|default:"" }}</td>
+<td>{{ item.dados.transferencia|default:"" }}</td>
+<td>{{ item.dados.mestre_escravo|default:"" }}</td>
+<td>{{ item.dados.certificacao|default:"" }}</td>
+<td>{{ item.dados.mecanica_especial|default:"" }}</td>
+<td>{{ item.dados.entrada_cabos|default:"" }}</td>
+<td>{{ item.dados.grau_protecao|default:"" }}</td>
+<td>{{ item.dados.abalo_sismico|default:"" }}</td>
+<td>{{ item.dados.plano_pintura|default:"" }}</td>
+
+<td>
+{% with tarefa=item.projeto.proxima_tarefa %}
+    {% if tarefa %}
+        {{ tarefa.data|date:"d/m/Y" }} ({{ tarefa.nome }})
+    {% else %}
+        -
+    {% endif %}
+{% endwith %}
+</td>
+
+<td class="planilha-status">
+{{ item.projeto.progresso }}%
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</form>
+
+</div>
+
+{% endblock %}

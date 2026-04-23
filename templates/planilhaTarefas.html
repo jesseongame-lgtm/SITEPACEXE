@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Tarefas{% endblock %}
+
+{% block extra_css %}
+<style>
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.projetos{
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+    border-collapse:collapse;
+    background:#fff;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.projetos th,
+.projetos td{
+    padding:12px 15px;
+    text-align:left;
+    border-bottom:1px solid #ddd;
+}
+
+.projetos th{
+    background-color:#00529b;
+    color:white;
+    text-transform:uppercase;
+    font-size:13px;
+}
+
+.projetos td:nth-child(2){
+    white-space: nowrap;
+}
+
+.projetos tr:hover{
+    background-color:#f1f7ff;
+    cursor:pointer;
+}
+
+.data{
+    white-space:nowrap;
+}
+
+button{
+    padding:8px 15px;
+    background-color:#00529b;
+    color:white;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+button:hover{
+    background-color:#003f7d;
+}
+
+input{
+    width:100%;
+    padding:6px;
+}
+
+.btn-reload{
+    color:white;
+    font-size:26px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.btn-reload:hover{
+    transform:rotate(90deg);
+    display:inline-block;
+}
+
+.atrasado{
+    background-color:#ffd6d6;
+}
+
+.hoje{
+    background-color:#fff3b0;
+}
+
+.semana{
+    background-color:#d6ecff;
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+
+<form method="get">
+
+<table class="projetos">
+
+<thead>
+<tr>
+    <th>Cliente</th>
+    <th>PEP</th>
+    <th>Modelo</th>
+    <th>Tarefa</th>
+    <th>Status</th>
+    <th>Data</th>
+    <th>Projetista</th>
+    <th>Pepista</th>
+    <th>
+        <a href="{% url 'recarregar_projetos' %}" class="btn-reload" title="Recarregar">
+            ⟳
+        </a>
+    </th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr style="background-color:#eef5ff;">
+    
+<td><input type="text" name="cliente" value="{{ request.GET.cliente }}"></td>
+<td><input type="text" name="pep" value="{{ request.GET.pep }}"></td>
+<td><input type="text" name="modelo" value="{{ request.GET.modelo }}"></td>
+<td><input type="text" name="tarefa" value="{{ request.GET.tarefa }}"></td>
+<td><input type="text" name="status" value="{{ request.GET.status }}"></td>
+<td><input type="text" name="data" value="{{ request.GET.data }}"></td>
+<td><input type="text" name="projetista" value="{{ request.GET.projetista }}"></td>
+<td><input type="text" name="pepista" value="{{ request.GET.pepista }}"></td>
+
+<td>
+<button type="submit">🔎</button>
+</td>
+
+</tr>
+
+{% for tarefa in tarefas %}
+
+<tr 
+class="
+{% if tarefa.data and tarefa.data < hoje %}atrasado
+{% elif tarefa.data and tarefa.data == hoje %}hoje
+{% elif tarefa.data and tarefa.data <= semana %}semana
+{% endif %}"
+onclick="window.location='{% url 'projeto_detalhe' tarefa.id %}'">
+
+<td>{{ tarefa.cliente }}</td>
+<td>{{ tarefa.pep }}</td>
+<td>{{ tarefa.modelo }}</td>
+<td>{{ tarefa.etapa }}</td>
+<td>{{ tarefa.status }}</td>
+
+<td class="data">
+{% if tarefa.data %}
+{{ tarefa.data|date:"d/m/Y" }}
+{% else %}
+-
+{% endif %}
+</td>
+
+<td>{{ tarefa.projetista }}</td>
+<td>{{ tarefa.pepista }}</td>
+
+<td>
+
+<a onclick="event.stopPropagation()" 
+href="https://outlook.office.com/mail/deeplink/compose?
+to={{ tarefa.pepista }}@weg.net
+&subject={{ tarefa.pep }} - {{ tarefa.cliente }}
+&body=Olá,%0D%0A
+Segue informação sobre o projeto:%0D%0A
+Cliente: {{ tarefa.cliente }}%0D%0A
+PEP: {{ tarefa.pep }}%0D%0A
+Modelo: {{ tarefa.modelo }}%0D%0A
+Tarefa: {{ tarefa.etapa }}%0D%0A
+Status: {{ tarefa.status }}%0D%0A
+Data: {{ tarefa.data|date }}%0D%0A%0D%0A"
+target="_blank">
+📧
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="9">Nenhuma tarefa encontrada</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+</table>
+
+</form>
+
+{% endblock %}

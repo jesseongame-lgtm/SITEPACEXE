@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+
+
+
+{% block title %}👤 {{ nome|upper }}{% endblock %}
+
+
+{% block extra_css %}
+	<style>
+
+		body{
+			font-family: Arial, Helvetica, sans-serif;
+			background:#f4f6f8;
+			padding:30px;
+		}
+
+		.perfil{
+			background:white;
+			max-width:1400px;
+			margin:auto;
+			padding:30px;
+			box-shadow:0 2px 8px rgba(0,0,0,0.1);
+		}
+
+		.topo{
+			display:flex;
+			align-items:center;
+			gap:20px;
+		}
+
+		.foto{
+			width:120px;
+			height:120px;
+			border-radius:50%;
+			background:#ddd;
+		}
+
+		.nome{
+			font-size:28px;
+			font-weight:bold;
+		}
+
+		.stats{
+			display:flex;
+			gap:40px;
+			margin-top:20px;
+		}
+
+		.stat{
+			background:#00529b;
+			color:white;
+			padding:15px 20px;
+			border-radius:5px;
+		}
+
+		.projetos{
+			width:100%;
+			margin-top:30px;
+			border-collapse: collapse;
+			background:white;
+		}
+
+		.projetos th,
+		.projetos td{
+			padding:12px 15px;
+			text-align:left;
+			border-bottom:1px solid #ddd;
+		}
+
+		.projetos th{
+			background:#00529b;
+			color:white;
+			text-transform:uppercase;
+			font-size:13px;
+		}
+
+		.projetos tr:hover{
+			background:#f1f7ff;
+		}
+
+		.data{
+			white-space:nowrap;
+		}
+
+		/* INPUTS DA PESQUISA */
+
+		input{
+			width:100%;
+			padding:6px;
+			border:1px solid #ccc;
+			border-radius:4px;
+		}
+
+		/* BOTÃO PESQUISAR */
+
+		button{
+			padding:6px 14px;
+			background:#00529b;
+			color:white;
+			border:none;
+			border-radius:4px;
+			cursor:pointer;
+		}
+
+		button:hover{
+			background:#003f7d;
+		}
+
+		/* LINK NA LINHA */
+
+		.linha-link a{
+			display:block;
+			color:inherit;
+			text-decoration:none;
+			width:100%;
+			height:100%;
+		}
+
+		.linha-link a:hover{
+			background:#e6f0ff;
+		}
+
+	</style>
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="perfil">
+
+<div class="topo">
+
+<img src="/media/fotos/{{ nome }}.jpg" class="foto">
+
+<div class="nome">
+{{ nome|upper }}
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+Total Projetos<br>
+<b>{{ total }}</b>
+</div>
+
+<div class="stat">
+Concluídos<br>
+<b>{{ concluidos }}</b>
+</div>
+
+<div class="stat">
+Em andamento<br>
+<b>{{ andamento }}</b>
+</div>
+
+
+	{% for tarefa, qtd in tarefas_andamento.items %}
+
+	<div class="stat">
+	{{ tarefa }} em andamento<br>
+	<b>{{ qtd }}</b>
+	</div>
+
+	{% endfor %}
+
+
+</div>
+
+<form method="get">
+
+<table class="projetos">
+
+<thead>
+<tr>
+<th>Cliente</th>
+<th>PEP</th>
+<th>Material</th>
+<th>Modelo</th>
+<th>Data</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+
+<!-- BARRA DE PESQUISA -->
+<tr style="background-color:#eef5ff;">
+
+<td>
+<input type="text" name="cliente" value="{{ request.GET.cliente }}">
+</td>
+
+<td>
+<input type="text" name="pep" value="{{ request.GET.pep }}">
+</td>
+
+<td>
+<input type="text" name="material" value="{{ request.GET.material }}">
+</td>
+
+<td>
+<input type="text" name="modelo" value="{{ request.GET.modelo }}">
+</td>
+
+<td></td>
+
+<td>
+<button type="submit">🔎</button>
+</td>
+
+</tr>
+
+<!-- LISTA DE PROJETOS -->
+{% for projeto in projetos %}
+	<tr class="linha-link">
+
+	<td>
+	<a href="{% url 'projeto_detalhe' projeto.id %}">
+	{{ projeto.cliente }}
+	</a>
+	</td>
+
+	<td>
+	<a href="{% url 'projeto_detalhe' projeto.id %}">
+	{{ projeto.pep }}
+	</a>
+	</td>
+
+	<td>
+	<a href="{% url 'projeto_detalhe' projeto.id %}">
+	{{ projeto.material }}
+	</a>
+	</td>
+
+	<td>
+	<a href="{% url 'projeto_detalhe' projeto.id %}">
+	{{ projeto.modelo }}
+	</a>
+	</td>
+
+	<td class="data">
+	<a href="{% url 'projeto_detalhe' projeto.id %}">
+	{% with tarefa=projeto.proxima_tarefa %}
+	{% if tarefa %}
+	{{ tarefa.data|date:"d/m/Y" }} ({{ tarefa.nome }})
+	{% else %}
+	-
+	{% endif %}
+	{% endwith %}
+	</a>
+	</td>
+
+	<td>
+	{{ projeto.progresso }}%
+	</td>
+
+	</tr>
+
+	{% empty %}
+
+	<tr>
+	<td colspan="6">Nenhum projeto encontrado</td>
+	</tr>
+
+	{% endfor %}
+
+	</tbody>
+	</table>
+
+	</form>
+
+	</div>
+{% endblock %}
